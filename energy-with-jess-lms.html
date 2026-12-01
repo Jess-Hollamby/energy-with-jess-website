@@ -1072,6 +1072,22 @@
     letter-spacing: 0.5px;
   }
 
+  /* References */
+  .references-block {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .references-block p {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-light);
+    margin: 6px 0 0;
+    padding-left: 18px;
+    text-indent: -18px;
+  }
+
   /* Downloads */
   .downloads-row {
     display: flex;
@@ -2514,6 +2530,7 @@ const courses = [
         { title: 'Somatic Release', type: 'Video', done: false, youtubeId: '',
           topics: ['The stress response cycle', 'The body\'s natural ways of discharging', 'You don\'t need a reason', 'Stay within your window'],
           body: 'The stress response cycle has a beginning, middle, and end. We\'re very good at the beginning  -  activation. The problem is we interrupt the end  -  completion. When the cycle doesn\'t complete, the energy stays in the body.\n\nPractice for this module: Pick one discharge method and try it during this module  -  not in crisis, just to feel what it does. Start small. Shaking for two minutes. A big sigh. A walk with some pace to it.',
+          references: ['Levine, P. A., with Frederick, A. (1997). <em>Waking the Tiger: Healing Trauma</em>. North Atlantic Books.'],
         },
       ]},
       { title: 'Module 8 - Breath as Medicine', desc: '1 lesson · video', done: false, lessons: [
@@ -2532,6 +2549,7 @@ const courses = [
         { title: 'Building Safety in the Body', type: 'Video', done: false, youtubeId: '',
           topics: ['Felt safety vs cognitive safety', 'Glimmers', 'The negativity bias', 'Safety anchors'],
           body: 'You can know intellectually that you\'re safe and still have a nervous system that doesn\'t believe it. The work is building felt safety  -  safety that registers in the body, not just in the thinking mind.\n\nPractice for this module: Find three glimmers during this module. Stay with each one for at least 20 seconds  -  let it actually land in the body. You\'re building new pathways. This is the work.',
+          references: ['Dana, D. (2018). <em>The Polyvagal Theory in Therapy: Engaging the Rhythm of Regulation</em>. W. W. Norton &amp; Company.'],
         },
       ]},
       { title: 'Module 11 - Co-Regulation & Healthy Connection', desc: '1 lesson · video', done: false, lessons: [
@@ -2678,6 +2696,7 @@ const courses = [
         { title: 'Somatic Release', type: 'Video', done: false, youtubeId: '',
           topics: ['The stress response cycle', 'The body\'s natural ways of discharging', 'You don\'t need a reason', 'Stay within your window'],
           body: 'The stress response cycle has a beginning, middle, and end. We\'re very good at the beginning  -  activation. The problem is we interrupt the end  -  completion. When the cycle doesn\'t complete, the energy stays in the body.\n\nPractice for this module: Pick one discharge method and try it during this module  -  not in crisis, just to feel what it does. Start small. Shaking for two minutes. A big sigh. A walk with some pace to it.',
+          references: ['Levine, P. A., with Frederick, A. (1997). <em>Waking the Tiger: Healing Trauma</em>. North Atlantic Books.'],
         },
       ]},
       { title: 'Module 8 - Breath as Medicine', desc: '1 lesson · video', done: false, lessons: [
@@ -2696,6 +2715,7 @@ const courses = [
         { title: 'Building Safety in the Body', type: 'Video', done: false, youtubeId: '',
           topics: ['Felt safety vs cognitive safety', 'Glimmers', 'The negativity bias', 'Safety anchors'],
           body: 'You can know intellectually that you\'re safe and still have a nervous system that doesn\'t believe it. The work is building felt safety  -  safety that registers in the body, not just in the thinking mind.\n\nPractice for this module: Find three glimmers during this module. Stay with each one for at least 20 seconds  -  let it actually land in the body. You\'re building new pathways. This is the work.',
+          references: ['Dana, D. (2018). <em>The Polyvagal Theory in Therapy: Engaging the Rhythm of Regulation</em>. W. W. Norton &amp; Company.'],
         },
       ]},
       { title: 'Module 11 - Co-Regulation & Healthy Connection', desc: '1 lesson · video', done: false, lessons: [
@@ -3425,6 +3445,14 @@ function openLesson(moduleIdx, lessonIdx) {
     ? lesson.body.split('\n\n').map(p => `<p>${p}</p>`).join('')
     : '';
 
+  // References
+  const referencesHtml = lesson.references && lesson.references.length
+    ? `<div class="references-block">
+        <div class="in-this-lesson-label">References</div>
+        ${lesson.references.map(r => `<p>${r}</p>`).join('')}
+      </div>`
+    : '';
+
   el.innerHTML = `
     <div class="lesson-viewer">
       <div class="lesson-main">
@@ -3435,6 +3463,7 @@ function openLesson(moduleIdx, lessonIdx) {
           ${audioHtml ? `<div class="audio-files">${audioHtml}</div>` : ''}
           ${topicsHtml}
           ${bodyHtml}
+          ${referencesHtml}
           ${whatNextHtml}
           ${telegramHtml}
           ${downloadsHtml}
