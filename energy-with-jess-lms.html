@@ -3076,18 +3076,7 @@ async function enrollCourse(id) {
     window.open(courses[id].stripeUrl, '_blank');
     return;
   }
-  courses[id].enrolled = true;
-  // Save enrollment to Firestore so it persists across sessions
-  if (currentUser) {
-    try {
-      await db.collection('users').doc(currentUser.uid).set(
-        { enrolledCourses: firebase.firestore.FieldValue.arrayUnion(id) },
-        { merge: true }
-      );
-    } catch (e) { console.error('Error saving enrollment:', e); }
-  }
-  renderCatalog('all');
-  showToast('You\'re enrolled! Start whenever you\'re ready. ✨');
+  showToast('Please use the buy options on the course card to enrol. ✨');
 }
 
 function searchCourses(val) {
@@ -3135,8 +3124,8 @@ function renderMyLearning() {
       <div style="grid-column:1/-1;text-align:center;padding:60px 24px;">
         <div style="font-size:48px;margin-bottom:16px;">✨</div>
         <h3 style="font-family:var(--font-heading);font-size:24px;color:var(--text-dark);margin-bottom:10px;font-weight:400;">This is your space</h3>
-        <p style="font-family:var(--font-body);color:var(--text-mid);margin-bottom:24px;">Enrol in The Empowered Empath to get started.</p>
-        <button class="btn-continue" onclick="openCourse(0)">Explore The Empowered Empath →</button>
+        <p style="font-family:var(--font-body);color:var(--text-mid);margin-bottom:24px;">Your courses will appear here once they are unlocked.</p>
+        <button class="btn-continue" onclick="navigate('catalog')">Browse courses →</button>
       </div>`;
     return;
   }
@@ -3157,9 +3146,22 @@ function renderMyLearning() {
 }
 
 // ══ COURSE DETAIL ══
+// A course opens only for students enrolled in it (set from paid Stripe records at sign-in).
+const OWNER_EMAILS = ['jesshollamby@gmail.com', 'energywjess@gmail.com'];
+function hasAccess(id) {
+  const c = courses[id];
+  if (!c) return false;
+  if (c.enrolled) return true;
+  return !!(currentUser && currentUser.email && OWNER_EMAILS.indexOf(String(currentUser.email).toLowerCase()) !== -1);
+}
+
 function openCourse(id) {
   if (courses[id] && courses[id].comingSoon && !courses[id].enrolled) {
     showToast('This course is coming soon - stay tuned! ✨');
+    return;
+  }
+  if (!hasAccess(id)) {
+    showToast('This course is not unlocked on your account yet. Use the buy options on its card to enrol. ✨');
     return;
   }
   currentCourseId = id;
@@ -3263,6 +3265,7 @@ function toggleModule(mi) {
 
 // ══ LESSON ══
 function openLesson(moduleIdx, lessonIdx) {
+  if (!hasAccess(currentCourseId)) return;
   const c = courses[currentCourseId];
   const module = c.modules[moduleIdx];
   const lesson = module.lessons[lessonIdx];

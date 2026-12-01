@@ -337,16 +337,42 @@ const coursesToEnroll = urlParams.get('courses')
 const BUNDLE_MAP = { 6: [4, 5] };
 const expandedCourses = [...new Set(coursesToEnroll.flatMap(id => BUNDLE_MAP[id] || [id]))];
 
+// Payment-verified enrolment: courses unlock from what Stripe says this email paid for.
+// While TRUST_URL_COURSES is true the old ?courses= address also unlocks courses (transition).
+// Set it to false once a test purchase has unlocked correctly.
+const TRUST_URL_COURSES = true;
+const ENROL_URL = 'https://script.google.com/macros/s/AKfycbzaH7RnLM4ZmySkYXxuvqLVQf_a7EOMv7LFMX1pQNmNBUkdxmGS1cN66CFez1liTZHjew/exec';
+
+async function fetchPaidCourses(user, tries) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const idToken = await user.getIdToken();
+      const r = await fetch(ENROL_URL + '?action=checkEnrol&idToken=' + encodeURIComponent(idToken));
+      const j = await r.json();
+      if (j.ok && j.courses && j.courses.length) return j.courses;
+    } catch (e) { /* try again */ }
+    if (i < tries - 1) await new Promise(res => setTimeout(res, 4000));
+  }
+  return [];
+}
+
 // After login or register - save enrollment then redirect to LMS
 auth.onAuthStateChanged(async user => {
   if (!user) return;
-  if (coursesToEnroll.length > 0) {
+  const retries = (!TRUST_URL_COURSES && coursesToEnroll.length > 0) ? 4 : 1;
+  const paidCourses = await fetchPaidCourses(user, retries);
+  const toEnrol = [...new Set([...(TRUST_URL_COURSES ? expandedCourses : []), ...paidCourses])];
+  if (toEnrol.length > 0) {
     try {
       await db.collection('users').doc(user.uid).set(
-        { enrolledCourses: firebase.firestore.FieldValue.arrayUnion(...expandedCourses) },
+        { enrolledCourses: firebase.firestore.FieldValue.arrayUnion(...toEnrol) },
         { merge: true }
       );
     } catch (e) { /* non-fatal - redirect anyway */ }
+  } else if (!TRUST_URL_COURSES && coursesToEnroll.length > 0) {
+    alert("We're still confirming your payment. This can take a minute. Refresh your course page shortly, or email energywjess@gmail.com and I'll sort it out.");
+  }
+  if (coursesToEnroll.length > 0) {
 
     // Trigger buyer email sequence for SG courses (fire-and-forget)
     const sgCourses = coursesToEnroll.filter(id => [4, 5, 6].includes(id));
