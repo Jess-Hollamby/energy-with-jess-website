@@ -340,7 +340,7 @@ const expandedCourses = [...new Set(coursesToEnroll.flatMap(id => BUNDLE_MAP[id]
 // Payment-verified enrolment: courses unlock from what Stripe says this email paid for.
 // While TRUST_URL_COURSES is true the old ?courses= address also unlocks courses (transition).
 // Set it to false once a test purchase has unlocked correctly.
-const TRUST_URL_COURSES = true;
+const TRUST_URL_COURSES = false;
 const ENROL_URL = 'https://script.google.com/macros/s/AKfycbzaH7RnLM4ZmySkYXxuvqLVQf_a7EOMv7LFMX1pQNmNBUkdxmGS1cN66CFez1liTZHjew/exec';
 
 async function fetchPaidCourses(user, tries) {
