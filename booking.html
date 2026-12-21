@@ -1669,7 +1669,7 @@
   const PRICE_RISE_LIVE = Date.now() >= PRICE_RISE_AT;
   const R1_NEW = {
     stripeFull: 'https://buy.stripe.com/8x26oHgFi2z2guy32KcZa14', paypalFull: 'https://www.paypal.com/ncp/payment/SX6VZEBTMRDTN',   // Reiki 1 training, pay in full $447 (the PayPal button was edited in place, so it already charges $447)
-    mentoringStripeFull: '', mentoringPaypalFull: 'https://www.paypal.com/ncp/payment/QQZPWDU4TWCWG'   // Reiki 1 Mentoring, pay in full $1,666 (Stripe link still to come; the PayPal button was edited in place)
+    mentoringStripeFull: 'https://buy.stripe.com/fZu3cv0Gk5LeemqfPwcZa16', mentoringPaypalFull: 'https://www.paypal.com/ncp/payment/QQZPWDU4TWCWG'   // Reiki 1 Mentoring, pay in full $1,666 (the PayPal button was edited in place)
   };
   const R1_OLD_FULL = { label: 'Pay in full - $333', stripe: 'https://buy.stripe.com/14A4gz3Swc9C3HMgTAcZa0G', paypal: 'https://www.paypal.com/ncp/payment/SX6VZEBTMRDTN' };
   const R1_READY  = PRICE_RISE_LIVE && !!R1_NEW.stripeFull && !!R1_NEW.paypalFull;
