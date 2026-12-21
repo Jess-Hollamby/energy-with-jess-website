@@ -52,7 +52,7 @@
     { title: 'Expansion', url: 'expansion', cat: 'Mentoring', desc: 'Align and Flow sessions, Soul-Led Business mentoring, Reiki Mentoring and Soul Expansion pathways.', tags: ['expansion', 'mentoring', '1:1', 'align flow', 'soul led', 'practitioner'] },
     { title: 'Align & Flow Sessions', url: 'expansion', cat: 'Mentoring', desc: 'Single 90-min session $150. 5-session pack $666. 10-session pack $1,111. Telegram access included.', tags: ['align', 'flow', '1:1', '$150', '$666', '$1,111', 'sessions', 'mentoring', 'pack'] },
     { title: 'Soul-Led Business Mentoring', url: 'expansion', cat: 'Mentoring', desc: '6 sessions $777 or 10 sessions $1,111 for women growing a business with energetics and strategy.', tags: ['soul-led', 'business', 'mentoring', '$777', '$1,111', '6 sessions', '10 sessions', 'grow'] },
-    { title: 'Reiki Mentoring', url: 'expansion', cat: 'Mentoring', desc: 'For Reiki practitioners - Level 1 pathway ' + R1M + ', Level 2 $2,999, combined 9 months $4,444.', tags: ['reiki', 'mentoring', 'practitioner', R1M, '$2,999', '$4,444', 'pathway'] },
+    { title: 'Reiki Mentoring', url: 'expansion', cat: 'Mentoring', desc: 'For Reiki practitioners - Level 1 pathway ' + R1M + ', Level 2 $2,999, combined 9 months $4,555.', tags: ['reiki', 'mentoring', 'practitioner', R1M, '$2,999', '$4,555', 'pathway'] },
     { title: 'Discovery Calls - Free', url: 'booking', cat: 'Mentoring', desc: 'Free 30-minute discovery calls for Expansion, Soul-Led Business and The Unbecoming programs.', tags: ['discovery call', 'free', '30 min', 'consult', 'enquire', 'chat'] },
 
     // --- BLOG ---
