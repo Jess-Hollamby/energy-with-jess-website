@@ -600,7 +600,7 @@
           <div class="mentoring-track">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
               <div class="mentoring-track-title">Reiki 1 &middot; 3 Months</div>
-              <div style="font-family:var(--h);font-size:20px;font-weight:300;color:var(--gold);">$1,555</div>
+              <div style="font-family:var(--h);font-size:20px;font-weight:300;color:var(--gold);" id="r1m-price">$1,555</div>
             </div>
             <div class="mentoring-track-desc">7 fortnightly sessions &middot; Setting up your energy practices, base level protections, and foundations for daily practice. Payment plan available up to 6 months.</div>
           </div>
@@ -909,6 +909,12 @@ setupForm('enquiryForm', 'enquirySuccess');
 setupForm('waitlistForm', 'waitlistSuccess');
 </script>
 <script src="search.js"></script>
+<script>
+(function () {
+  if (Date.now() < Date.UTC(2026, 11, 20, 13, 30)) return; // 00:00 on 21 Dec 2026, Adelaide
+  var el = document.getElementById('r1m-price'); if (el) el.textContent = '$1,666';
+})();
+</script>
 </body>
 </html>
 

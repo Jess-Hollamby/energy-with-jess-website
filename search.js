@@ -1,6 +1,10 @@
 (function () {
   'use strict';
 
+  var RISE = Date.now() >= Date.UTC(2026, 11, 20, 13, 30); // 00:00 on 21 Dec 2026, Adelaide
+  var R1 = RISE ? '$447' : '$333';
+  var R1M = RISE ? '$1,666' : '$1,555';
+
   var INDEX = [
     // --- MAIN PAGES ---
     { title: 'Home', url: '/', cat: 'Page', desc: 'Energy healing, Reiki, tarot readings, myotherapy and mentoring with Jess Hollamby in Adelaide.', tags: ['home', 'energy', 'healing', 'adelaide', 'jess'] },
@@ -30,7 +34,7 @@
 
     // --- LEARN REIKI ---
     { title: 'Learn Reiki', url: 'learn-reiki', cat: 'Learn Reiki', desc: 'Learn Reiki in Adelaide with Jess - Level 1, Level 2, Reiki Master and Teacher training.', tags: ['learn', 'reiki', 'course', 'training', 'adelaide', 'study'] },
-    { title: 'Reiki Level 1', url: 'reiki-level-1', cat: 'Learn Reiki', desc: 'Reiki Level 1 training - 10 hours over 2 days, $333. In Adelaide.', tags: ['reiki', 'level 1', 'L1', '$333', 'training', 'course', 'adelaide', 'beginner'] },
+    { title: 'Reiki Level 1', url: 'reiki-level-1', cat: 'Learn Reiki', desc: 'Reiki Level 1 training - 10 hours over 2 days, ' + R1 + '. In Adelaide.', tags: ['reiki', 'level 1', 'L1', R1, 'training', 'course', 'adelaide', 'beginner'] },
     { title: 'Reiki Level 2', url: 'reiki-level-2', cat: 'Learn Reiki', desc: 'Reiki Level 2 training - 10 hours over 2 days, $555. In Adelaide.', tags: ['reiki', 'level 2', 'L2', '$555', 'training', 'course', 'adelaide'] },
     { title: 'Reiki Master & Teacher', url: 'reiki-master-teacher', cat: 'Learn Reiki', desc: 'Reiki Master training 12 hours $1,111. Teacher pathway additional $555. In Adelaide.', tags: ['reiki', 'master', 'teacher', 'L3', '$1,111', '$555', 'training', 'advanced', 'attunement'] },
     { title: 'Reiki in Adelaide', url: 'reiki-adelaide', cat: 'Learn Reiki', desc: 'Reiki healing and Reiki training in Adelaide with Jess Hollamby.', tags: ['reiki', 'adelaide', 'local', 'sa', 'south australia'] },
@@ -48,7 +52,7 @@
     { title: 'Expansion', url: 'expansion', cat: 'Mentoring', desc: 'Align and Flow sessions, Soul-Led Business mentoring, Reiki Mentoring and Soul Expansion pathways.', tags: ['expansion', 'mentoring', '1:1', 'align flow', 'soul led', 'practitioner'] },
     { title: 'Align & Flow Sessions', url: 'expansion', cat: 'Mentoring', desc: 'Single 90-min session $150. 5-session pack $666. 10-session pack $1,111. Telegram access included.', tags: ['align', 'flow', '1:1', '$150', '$666', '$1,111', 'sessions', 'mentoring', 'pack'] },
     { title: 'Soul-Led Business Mentoring', url: 'expansion', cat: 'Mentoring', desc: '6 sessions $777 or 10 sessions $1,111 for women growing a business with energetics and strategy.', tags: ['soul-led', 'business', 'mentoring', '$777', '$1,111', '6 sessions', '10 sessions', 'grow'] },
-    { title: 'Reiki Mentoring', url: 'expansion', cat: 'Mentoring', desc: 'For Reiki practitioners - Level 1 pathway $1,555, Level 2 $2,999, combined 9 months $4,444.', tags: ['reiki', 'mentoring', 'practitioner', '$1,555', '$2,999', '$4,444', 'pathway'] },
+    { title: 'Reiki Mentoring', url: 'expansion', cat: 'Mentoring', desc: 'For Reiki practitioners - Level 1 pathway ' + R1M + ', Level 2 $2,999, combined 9 months $4,444.', tags: ['reiki', 'mentoring', 'practitioner', R1M, '$2,999', '$4,444', 'pathway'] },
     { title: 'Discovery Calls - Free', url: 'booking', cat: 'Mentoring', desc: 'Free 30-minute discovery calls for Expansion, Soul-Led Business and The Unbecoming programs.', tags: ['discovery call', 'free', '30 min', 'consult', 'enquire', 'chat'] },
 
     // --- BLOG ---
